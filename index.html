@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Binary Search: Iteratif vs Rekursif</title>
+<meta name="claude:search" content="Aplikasi web untuk membandingkan running time Binary Search iteratif dan rekursif pada data jumlah penduduk per wilayah yang terurut, dengan tabel, grafik, jejak langkah pencarian, pembanding Linear Search, unggah CSV, dan ekspor hasil. Mirip alat benchmark algoritma untuk tugas analisis kompleksitas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<header><div><h1>Binary Search: Iteratif vs Rekursif</h1>
+<p class="s">Pencarian data jumlah penduduk per wilayah/tahun (terurut menaik) · Tugas Besar Analisis Kompleksitas Algoritma, Topik 54</p></div>
+<button class="o" id="theme">Mode gelap/terang</button></header>
+
+<div class="card">
+<h2>1. Data jumlah penduduk</h2>
+<div class="g">
+<div><label for="src">Sumber data</label><select id="src"><option value="bps">Data BPS 2025 (provinsi × generasi × jenis kelamin)</option><option value="sim">Simulasi (ukuran bebas)</option><option value="csv">Unggah CSV (wilayah,tahun,jumlah)</option></select></div>
+<div id="csvBox" style="display:none"><label for="file">File CSV</label><input type="file" id="file" accept=".csv,text/csv"></div>
+</div>
+<p class="mu" id="dinfo" style="margin:10px 0 0"></p>
+<details style="margin-top:8px"><summary>Lihat 15 data pertama (setelah diurutkan)</summary>
+<div class="sc"><table><thead><tr><th>Indeks</th><th class="l">Wilayah</th><th>Tahun</th><th>Jumlah penduduk</th></tr></thead><tbody id="dtb"></tbody></table></div></details>
+</div>
+
+<div class="card">
+<h2>2. Benchmark running time</h2>
+<div class="g">
+<div><label>Algoritma</label><div class="ck"><label><input type="checkbox" id="cI" checked> Iteratif</label><label><input type="checkbox" id="cR" checked> Rekursif</label><label><input type="checkbox" id="cL"> Linear (pembanding)</label></div></div>
+<div><label for="sz">Ukuran input (n), pisahkan dengan koma</label><input type="text" id="sz" value="1,10,100,500,1000,2500,5000,7500,10000"></div>
+<div><label for="sc">Skenario pencarian</label><select id="sc"><option value="worst">Terburuk (data tidak ditemukan)</option><option value="avg">Rata-rata (data acak yang ada)</option><option value="best">Terbaik (elemen tengah)</option></select></div>
+<div><label for="rp">Pengulangan per pengukuran</label><input type="number" id="rp" value="20000" min="100" max="2000000"></div>
+</div>
+<div class="row"><button id="run">Jalankan perbandingan</button><button class="o" id="clr">Kosongkan hasil</button><button class="o" id="exp">Ekspor CSV</button><span class="mu" id="st"></span></div>
+<p class="mu" style="margin:12px 0 0">Waktu = rata-rata per satu kali pencarian (nanodetik), median dari 3 kali pengukuran. Linear Search berbiaya O(n) sehingga untuk n besar diukur dengan pengulangan lebih sedikit.</p>
+</div>
+
+<div class="card"><h2>3. Tabel perbandingan</h2>
+<div class="sc"><table><thead><tr><th>n</th><th class="l">Skenario</th><th>Iteratif (ns)</th><th>Rekursif (ns)</th><th>Linear (ns)</th><th>Rek / Iter</th><th>log₂ n</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+
+<div class="card"><h2>4. Grafik running time</h2>
+<div class="tabs" id="tabs"><button data-k="worst" class="on">Terburuk</button><button data-k="avg">Rata-rata</button><button data-k="best">Terbaik</button></div>
+<div class="lg"><span><i style="background:var(--c1)"></i>Iteratif</span><span><i style="background:var(--c2)"></i>Rekursif</span><span><i style="background:var(--c3)"></i>Linear</span></div>
+<canvas id="cv"></canvas>
+<p class="mu" style="margin:8px 0 0">Sumbu X: ukuran input n · Sumbu Y: waktu per pencarian (ns). Skala X otomatis logaritmik bila rentang n sangat lebar.</p></div>
+
+<div class="card"><h2>5. Cari satu data & jejak langkah</h2>
+<div class="g"><div><label for="n1">Ukuran data (n)</label><input type="number" id="n1" value="1000" min="1" max="1000000"></div>
+<div><label for="q">Jumlah penduduk yang dicari</label><input type="number" id="q" placeholder="mis. 1500000"></div></div>
+<div class="row"><button id="go">Cari</button><button class="o" id="pick">Isi dengan data yang ada</button><button class="o" id="pickN">Isi dengan data yang tidak ada</button></div>
+<div class="res" id="rs"></div>
+<div id="tr" style="display:none">
+<div class="g"><div><h3>Iteratif</h3><div class="sc"><table><thead><tr><th>Langkah</th><th>lo</th><th>hi</th><th>mid</th><th>A[mid]</th><th class="l">Aksi</th></tr></thead><tbody id="ti"></tbody></table></div></div>
+<div><h3>Rekursif</h3><div class="sc"><table><thead><tr><th>Kedalaman</th><th>lo</th><th>hi</th><th>mid</th><th>A[mid]</th><th class="l">Aksi</th></tr></thead><tbody id="trc"></tbody></table></div></div></div>
+</div></div>
+
+<div class="card"><h2>6. Ringkasan kompleksitas</h2>
+<div class="sc"><table><thead><tr><th class="l">Algoritma</th><th>Terbaik</th><th>Rata-rata</th><th>Terburuk</th><th>Ruang</th></tr></thead><tbody>
+<tr><td class="l">Binary Search iteratif</td><td>Ω(1)</td><td>Θ(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td class="l">Binary Search rekursif</td><td>Ω(1)</td><td>Θ(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td class="l">Linear Search</td><td>Ω(1)</td><td>Θ(n)</td><td>O(n)</td><td>O(1)</td></tr></tbody></table></div>
+<p class="mu" style="margin:10px 0 0">Rekurens versi rekursif: T(n) = T(n/2) + c ⇒ Θ(log n) (Teorema Master, a=1, b=2, f(n)=Θ(1)).</p></div>
+</div>
+<script src="data/bps_2025.js"></script>
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
