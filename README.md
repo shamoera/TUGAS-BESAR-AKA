@@ -25,11 +25,6 @@ data/bps_2025.js            data yang sama untuk dipakai langsung oleh aplikasi
 bench/benchmark_bps.js      benchmark pada data BPS (hasil: bench/hasil_bps.json)
 ```
 
-## Menjalankan
-Buka `index.html` di browser (klik dua kali). Sumber data bawaan adalah data BPS 2025. Atau lewat server lokal: `python3 -m http.server` lalu buka `http://localhost:8000`.
-
-Benchmark Node.js: `node bench/benchmark.js`
-
 ## Metode pengukuran
 Waktu satu pencarian sangat kecil, jadi pencarian diulang ribuan kali per ukuran n, dirata-rata, dan diambil median dari 3 kali pengukuran. Skenario terburuk memakai target yang tidak ada di data.
 
